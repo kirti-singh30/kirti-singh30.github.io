@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirti Singh | Quantum Computing &amp; HPC Engineer — Munich, Germany</title>
+  <meta
+    name="description"
+    content="Kirti Singh (Munich, Germany) — Quantum Computing & HPC Engineer, M.Sc. High Performance Computing & Quantum Computing (Thesis Grade 1.0, LRZ collaboration). Variational quantum algorithms, NISQ hardware validation on IQM QExa20, hybrid quantum-classical systems, and Python scientific computing."
+  />
+  <meta name="author" content="Kirti Singh" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kirti-singh30.github.io/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Kirti Singh | Quantum Computing &amp; HPC Engineer — Munich, Germany" />
+  <meta
+    property="og:description"
+    content="Kirti Singh (Munich, Germany) — M.Sc. High Performance Computing & Quantum Computing (Thesis Grade 1.0, LRZ). Variational quantum algorithms, NISQ validation on IQM QExa20, hybrid HPC/quantum systems."
+  />
+  <meta property="og:url" content="https://kirti-singh30.github.io/" />
+  <meta property="og:site_name" content="Kirti Singh" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kirti Singh | Quantum Computing &amp; HPC Engineer — Munich, Germany" />
+  <meta
+    name="twitter:description"
+    content="Quantum Computing & HPC Engineer in Munich, Germany. M.Sc. HPC & Quantum Computing (Thesis Grade 1.0, LRZ). Qiskit, PennyLane, SciPy, IQM QExa20."
+  />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Structured Data (JSON-LD Person Schema for Search Disambiguation) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Kirti Singh",
+      "jobTitle": "Quantum Computing & HPC Engineer",
+      "description": "Quantum Computing and High Performance Computing engineer based in Munich, Germany. M.Sc. High Performance Computing & Quantum Computing (Thesis Grade 1.0 in collaboration with Leibniz Supercomputing Centre LRZ), specializing in variational quantum algorithms, symmetry-preserving quantum autoencoders, NISQ hardware validation on IQM QExa20, hybrid quantum-classical systems, and Python scientific computing.",
+      "url": "https://kirti-singh30.github.io/",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Munich",
+        "addressRegion": "Bavaria",
+        "addressCountry": "DE"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Technische Hochschule Deggendorf",
+          "sameAs": "https://www.th-deg.de/"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Gautam Buddh Technical University"
+        }
+      ],
+      "sameAs": [
+        "https://github.com/kirti-singh30",
+        "https://www.linkedin.com/in/kirti-singh-q/"
+      ],
+      "knowsAbout": [
+        "Quantum Computing",
+        "High Performance Computing",
+        "Variational Quantum Autoencoders",
+        "NISQ Hardware Validation",
+        "IQM QExa20",
+        "Qiskit",
+        "PennyLane",
+        "SciPy",
+        "Hybrid Quantum-Classical Computing",
+        "Machine Learning",
+        "Python",
+        "FastAPI",
+        "Docker"
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "M.Sc. High Performance Computing & Quantum Computing (Thesis Grade 1.0)",
+          "credentialCategory": "degree"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "IBM Data Science Professional Certificate",
+          "credentialCategory": "certification"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Google Data Analytics Professional Certificate",
+          "credentialCategory": "certification"
+        }
+      ]
+    }
+  </script>
+
+  <!-- Tailwind CSS CDN (zero build step for immediate GitHub Pages serving) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#0e1217',
+            surface: '#151b23',
+            surfaceHover: '#1a222d',
+            rule: '#242d3a',
+            ruleStrong: '#344154',
+            ink: '#eef2f7',
+            muted: '#96a3b6',
+            subtle: '#6b788c',
+            accent: '#8cb0f6',
+            accentSolid: '#2c4c9c',
+            accentSolidHover: '#375ec0',
+            live: '#5cc48e',
+            wip: '#d8a657'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0e1217;
+      background-image: radial-gradient(
+        900px 420px at 50% -120px,
+        rgba(140, 176, 246, 0.08),
+        rgba(14, 18, 23, 0) 70%
+      );
+      color: #eef2f7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .surface-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.018) 0%, rgba(255, 255, 255, 0) 100%), #151b23;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    }
+
+    .surface-card-interactive {
+      transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .surface-card-interactive:hover {
+      background-color: #19212c;
+      border-color: #344154;
+      transform: translateY(-1px);
+    }
+
+    :focus-visible {
+      outline: 2px solid #8cb0f6;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="font-sans text-ink selection:bg-accentSolid selection:text-white">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-20 border-b border-rule/80 bg-canvas/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+      <a
+        href="#top"
+        id="nav-home"
+        class="font-mono text-sm font-medium tracking-tight text-ink transition-colors hover:text-accent"
+      >
+        kirti.singh
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-6 text-sm text-muted">
+        <a href="#focus" id="nav-focus" class="transition-colors hover:text-ink">Focus</a>
+        <a href="#research" id="nav-research" class="transition-colors hover:text-ink">Research</a>
+        <a href="#experience" id="nav-experience" class="transition-colors hover:text-ink">Experience</a>
+        <a href="#credentials" id="nav-credentials" class="transition-colors hover:text-ink">Credentials</a>
+        <a
+          href="https://github.com/kirti-singh30"
+          id="nav-github"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden items-center gap-1 font-mono text-xs text-accent transition-colors hover:text-ink sm:inline-flex"
+        >
+          <span>GitHub</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="mx-auto max-w-5xl px-6">
+    <!-- Hero Section -->
+    <section aria-labelledby="hero-heading" class="pt-16 pb-16 sm:pt-24 sm:pb-20">
+      <p class="font-mono text-xs uppercase tracking-[0.14em] text-muted">
+        Munich, Germany &middot; Quantum Computing &amp; High Performance Computing
+      </p>
+
+      <h1
+        id="hero-heading"
+        class="mt-4 font-display text-4xl font-bold tracking-[-0.03em] text-ink sm:text-5xl md:text-[3.35rem] md:leading-[1.08]"
+      >
+        Kirti Singh
+      </h1>
+
+      <p class="mt-3 font-display text-xl font-medium tracking-[-0.015em] text-accent sm:text-2xl">
+        Quantum Computing &amp; HPC Engineer
+      </p>
+
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg sm:leading-[1.65]">
+        M.Sc. graduate in High Performance Computing &amp; Quantum Computing (Master&rsquo;s Thesis Grade: 1.0 in collaboration with the Leibniz Supercomputing Centre, LRZ). I design physics-informed variational quantum circuits, validate algorithms on superconducting NISQ hardware (IQM QExa20), and build hybrid classical&ndash;quantum software systems backed by 8+ years of engineering, data science, and Python development experience.
+      </p>
+
+      <!-- Primary Actions -->
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href="https://github.com/kirti-singh30"
+          id="cta-github"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-md bg-accentSolid px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accentSolidHover"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+            />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/kirti-singh-q/"
+          id="cta-linkedin"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-md border border-rule bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ruleStrong hover:bg-surfaceHover"
+        >
+          <svg class="h-4 w-4 text-muted" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+
+        <a
+          href="mailto:kirtisingh.3007@gmail.com"
+          id="cta-email"
+          class="inline-flex items-center gap-2 rounded-md border border-rule bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ruleStrong hover:bg-surfaceHover"
+        >
+          <svg class="h-4 w-4 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span>Email</span>
+        </a>
+      </div>
+
+      <!-- Compact Signal Strip -->
+      <dl class="mt-14 grid grid-cols-2 gap-6 border-t border-rule pt-8 sm:grid-cols-4">
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">M.Sc. Thesis</dt>
+          <dd class="mt-1.5 font-display text-lg font-semibold tabular-nums text-ink">Grade 1.0 (LRZ)</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">NISQ Hardware</dt>
+          <dd class="mt-1.5 font-display text-lg font-semibold text-ink">IQM QExa20</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">Experience</dt>
+          <dd class="mt-1.5 font-display text-lg font-semibold tabular-nums text-ink">8+ Years Total</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">Availability</dt>
+          <dd class="mt-1.5 font-display text-lg font-semibold text-live">Open to Full-Time</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Core Focus Section -->
+    <section id="focus" aria-labelledby="focus-heading" class="border-t border-rule py-16">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.12em] text-subtle">Core Focus</p>
+          <h2 id="focus-heading" class="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
+            Quantum &amp; HPC Engineering Capabilities
+          </h2>
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <article class="surface-card rounded-lg border border-rule p-6">
+          <p class="font-mono text-xs text-accent">01</p>
+          <h3 class="mt-3 font-display text-lg font-semibold tracking-[-0.015em] text-ink">
+            Variational Quantum Algorithms
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Physics-informed ansatz design, symmetry-preserving Quantum Variational Autoencoders (QVAEs), hyperparameter optimization (L-BFGS-B, COBYLA), and hardware benchmarking on real superconducting QPUs.
+          </p>
+        </article>
+
+        <article class="surface-card rounded-lg border border-rule p-6">
+          <p class="font-mono text-xs text-accent">02</p>
+          <h3 class="mt-3 font-display text-lg font-semibold tracking-[-0.015em] text-ink">
+            Hybrid HPC &amp; Quantum Systems
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Bridging classical High Performance Computing infrastructure with quantum execution layers (ParitOS at LRZ), noisy circuit simulation (Eviden Qaptiva, HQSNoiseApp), and clean Python/FastAPI service design.
+          </p>
+        </article>
+
+        <article class="surface-card rounded-lg border border-rule p-6">
+          <p class="font-mono text-xs text-accent">03</p>
+          <h3 class="mt-3 font-display text-lg font-semibold tracking-[-0.015em] text-ink">
+            Scientific Software &amp; ML
+          </h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Production Python engineering, Dockerized workflows, ETL data pipelines, Deep Learning &amp; NLP classification, and translating complex research problems into reproducible software packages.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Research & Flagship Projects Section -->
+    <section id="research" aria-labelledby="research-heading" class="border-t border-rule py-16">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.12em] text-subtle">Research &amp; Flagship Work</p>
+        <h2 id="research-heading" class="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
+          Master&rsquo;s Thesis &amp; Selected Projects
+        </h2>
+      </div>
+
+      <!-- Featured Master's Thesis Card -->
+      <a
+        href="https://github.com/kirti-singh30/master_thesis"
+        id="card-master-thesis"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="surface-card surface-card-interactive group mt-8 block rounded-lg border border-rule p-6 sm:p-7"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span class="font-mono text-xs uppercase tracking-[0.1em] text-live">M.Sc. Thesis &middot; Grade 1.0 &middot; LRZ Collaboration</span>
+          <span class="font-mono text-xs text-accent transition-transform duration-150 group-hover:translate-x-0.5">
+            github.com/kirti-singh30/master_thesis &#8599;
+          </span>
+        </div>
+
+        <h3 class="mt-3 font-display text-xl font-semibold tracking-[-0.015em] text-ink">
+          Quantum Autoencoder: Find a latent space representation of Quantum State Symmetry
+        </h3>
+
+        <p class="mt-2.5 max-w-3xl text-sm leading-relaxed text-muted sm:text-[0.95rem]">
+          Developed and systematically evaluated quantum variational autoencoders (QVAEs) to compress the H<sub>2</sub> molecular electronic ground state from 4 qubits to 2 qubits (50% quantum memory reduction), balancing state fidelity, physical symmetry preservation, and NISQ hardware resilience on LRZ&rsquo;s <strong class="font-medium text-ink">IQM QExa20</strong> quantum processor.
+        </p>
+
+        <!-- Key Thesis Metrics -->
+        <dl class="mt-5 grid grid-cols-2 gap-4 rounded-md border border-rule bg-canvas/60 p-4 sm:grid-cols-4">
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-subtle">Validation Fidelity</dt>
+            <dd class="mt-1 font-display text-base font-semibold tabular-nums text-ink">94.7%</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-subtle">Composite Symmetry</dt>
+            <dd class="mt-1 font-display text-base font-semibold tabular-nums text-ink">93.1%</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-subtle">Hyperparam Sweep</dt>
+            <dd class="mt-1 font-display text-base font-semibold tabular-nums text-ink">72 Configs</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-[10px] uppercase tracking-[0.08em] text-subtle">Qubit Reduction</dt>
+            <dd class="mt-1 font-display text-base font-semibold tabular-nums text-ink">4 &rarr; 2 (50%)</dd>
+          </div>
+        </dl>
+
+        <ul class="mt-5 space-y-1.5 text-sm text-muted">
+          <li>&bull; Benchmarked 6 encoder ansatz architectures (20&ndash;60 parameters); physics-informed 48-parameter Enhanced Symmetry circuit matched the 60-parameter baseline (95.0% fidelity) with 20% fewer parameters.</li>
+          <li>&bull; Demonstrated gradient-based <span class="text-ink">L-BFGS-B</span> (93.4% fidelity) with MSE loss substantially outperformed gradient-free <span class="text-ink">COBYLA</span> (74.3%) across equilibrium to near-dissociation geometries.</li>
+          <li>&bull; Validated compressed circuits on real NISQ hardware (<span class="text-ink">IQM QExa20</span>), quantifying 30&ndash;56% fidelity degradation vs. simulation and isolating circuit depth as the primary deployment bottleneck.</li>
+        </ul>
+
+        <div class="mt-5 flex flex-wrap gap-2 font-mono text-[11px] text-muted">
+          <span class="rounded border border-rule bg-canvas/70 px-2.5 py-1 text-ink">Qiskit</span>
+          <span class="rounded border border-rule bg-canvas/70 px-2.5 py-1 text-ink">PennyLane</span>
+          <span class="rounded border border-rule bg-canvas/70 px-2.5 py-1 text-ink">SciPy</span>
+          <span class="rounded border border-rule bg-canvas/70 px-2.5 py-1 text-ink">IQM Client</span>
+          <span class="rounded border border-rule bg-canvas/70 px-2.5 py-1">IQM QExa20</span>
+          <span class="rounded border border-rule bg-canvas/70 px-2.5 py-1">L-BFGS-B</span>
+          <span class="rounded border border-rule bg-canvas/70 px-2.5 py-1">Poetry</span>
+        </div>
+      </a>
+
+      <!-- Secondary Highlights -->
+      <div class="mt-5 grid gap-5 md:grid-cols-2">
+        <article class="surface-card flex flex-col justify-between rounded-lg border border-rule p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs uppercase tracking-[0.1em] text-accent">LRZ &middot; Munich</span>
+              <span class="font-mono text-xs text-subtle">10/2023 &ndash; 12/2025</span>
+            </div>
+
+            <h3 class="mt-3 font-display text-lg font-semibold tracking-[-0.015em] text-ink">
+              Hybrid Classical&ndash;Quantum Frontend &amp; ParitOS Integration
+            </h3>
+
+            <p class="mt-2.5 text-sm leading-relaxed text-muted">
+              Contributed to LRZ&rsquo;s Hybrid Computing initiative bridging classical HPC clusters and quantum resources. Collaborated with researchers to develop a user-facing frontend and FastAPI layer interacting with the ParitOS infrastructure.
+            </p>
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-2 font-mono text-[11px] text-muted">
+            <span class="rounded border border-rule bg-canvas/70 px-2 py-0.5">Python</span>
+            <span class="rounded border border-rule bg-canvas/70 px-2 py-0.5">FastAPI</span>
+            <span class="rounded border border-rule bg-canvas/70 px-2 py-0.5">Docker</span>
+            <span class="rounded border border-rule bg-canvas/70 px-2 py-0.5">ParitOS</span>
+            <span class="rounded border border-rule bg-canvas/70 px-2 py-0.5">Hybrid HPC/QC</span>
+          </div>
+        </article>
+
+        <article class="surface-card flex flex-col justify-between rounded-lg border border-rule p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs uppercase tracking-[0.1em] text-accent">ML &amp; Quantum Lab</span>
+              <span class="font-mono text-xs text-subtle">Applied Research</span>
+            </div>
+
+            <h3 class="mt-3 font-display text-lg font-semibold tracking-[-0.015em] text-ink">
+              Quantum Image Classification &amp; Healthcare NLP Pipelines
+            </h3>
+
+            <p class="mt-2.5 text-sm leading-relaxed text-muted">
+              Explored PennyLane quantum image classification circuits alongside production machine learning experience at Cognostics AG: ETL pipelines, ontology/keyword extraction, and Deep Learning classification in an agile healthcare stack.
+            </p>
+          </div>
+
+          <div class="mt-5 flex flex-wrap gap-2 font-mono text-[11px] text-muted">
+            <span class="rounded border border-rule bg-canvas/70 px-2 py-0.5">PennyLane</span>
+            <span class="rounded border border-rule bg-canvas/70 px-2 py-0.5">Scikit-Learn</span>
+            <span class="rounded border border-rule bg-canvas/70 px-2 py-0.5">SpaCy</span>
+            <span class="rounded border border-rule bg-canvas/70 px-2 py-0.5">OpenAPI</span>
+            <span class="rounded border border-rule bg-canvas/70 px-2 py-0.5">AWS</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience & Quantum Trainings Section -->
+    <section id="experience" aria-labelledby="experience-heading" class="border-t border-rule py-16">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.12em] text-subtle">Background</p>
+        <h2 id="experience-heading" class="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
+          Experience &amp; Specialized Quantum Trainings
+        </h2>
+      </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <!-- Industry & Research Roles -->
+        <div class="surface-card rounded-lg border border-rule p-6">
+          <h3 class="font-mono text-xs uppercase tracking-[0.1em] text-accent">Experience Timeline</h3>
+          <ul class="mt-5 divide-y divide-rule text-sm">
+            <li class="pb-4">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-display font-semibold text-ink">Software Developer (Working Student)</span>
+                <span class="shrink-0 font-mono text-xs text-accent">10/2023 &ndash; 12/2025</span>
+              </div>
+              <p class="mt-1 text-xs text-subtle">Leibniz Supercomputing Centre (LRZ) &middot; Munich, Germany</p>
+              <p class="mt-1.5 text-muted">Hybrid classical&ndash;quantum computing initiative and ParitOS user-facing frontend &amp; FastAPI workflows.</p>
+            </li>
+            <li class="py-4">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-display font-semibold text-ink">Backend / Data Science Trainee</span>
+                <span class="shrink-0 font-mono text-xs text-subtle">11/2021 &ndash; 11/2022</span>
+              </div>
+              <p class="mt-1 text-xs text-subtle">Cognostics AG &middot; Munich, Germany</p>
+              <p class="mt-1.5 text-muted">ETL data pipelines, dashboards, and Deep Learning / NLP healthcare product engineering.</p>
+            </li>
+            <li class="py-4">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-display font-semibold text-ink">Junior Business Analyst</span>
+                <span class="shrink-0 font-mono text-xs text-subtle">08/2019 &ndash; 09/2021</span>
+              </div>
+              <p class="mt-1 text-xs text-subtle">Prolapse Enterprises &middot; Kanpur, India</p>
+              <p class="mt-1.5 text-muted">Customer data profiling, product backlog prioritization, and Tableau analytics dashboards.</p>
+            </li>
+            <li class="pt-4">
+              <div class="flex items-baseline justify-between gap-3">
+                <span class="font-display font-semibold text-ink">Production Engineer</span>
+                <span class="shrink-0 font-mono text-xs text-subtle">03/2013 &ndash; 07/2017</span>
+              </div>
+              <p class="mt-1 text-xs text-subtle">Sree Rahul Wire Industries &middot; Rajasthan, India</p>
+              <p class="mt-1.5 text-muted">Cross-functional manufacturing oversight, data-driven quality issue tracking, and process optimization.</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Specialized Quantum Trainings & Publication -->
+        <div class="flex flex-col gap-5">
+          <div class="surface-card rounded-lg border border-rule p-6">
+            <h3 class="font-mono text-xs uppercase tracking-[0.1em] text-accent">LRZ Quantum Computing Trainings</h3>
+            <ul class="mt-5 space-y-4 text-sm">
+              <li>
+                <div class="flex items-baseline justify-between gap-3">
+                  <span class="font-medium text-ink">Eviden Qaptiva (QLM) Fast-Start Training</span>
+                  <span class="shrink-0 font-mono text-xs text-subtle">LRZ &middot; 2023</span>
+                </div>
+                <p class="mt-1 text-muted">On-site 13-hour hands-on program on the LRZ QLM machine covering quantum programming, Quantum Annealing, QAOA, Circuit Optimizers, and Noisy Simulation.</p>
+              </li>
+              <li class="border-t border-rule pt-4">
+                <div class="flex items-baseline justify-between gap-3">
+                  <span class="font-medium text-ink">Working with Noisy Quantum Computers</span>
+                  <span class="shrink-0 font-mono text-xs text-subtle">LRZ &middot; 2023</span>
+                </div>
+                <p class="mt-1 text-muted">Decoherence theory, open-source quantum circuit serialization, and simulating non-Markovian noise using HQSNoiseApp.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="surface-card rounded-lg border border-rule p-6">
+            <h3 class="font-mono text-xs uppercase tracking-[0.1em] text-accent">Publication</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted">
+              Avinash Mishra, Prayag Tiwari, &amp; <span class="font-medium text-ink">Kirti Singh</span> (2014). &ldquo;Load Balancing In Wireless Mesh Networks Using Modified RED Algorithm.&rdquo; <em class="text-subtle">International Journal of Advancements in Research &amp; Technology</em>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credentials Section -->
+    <section id="credentials" aria-labelledby="credentials-heading" class="border-t border-rule py-16">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.12em] text-subtle">Credentials</p>
+        <h2 id="credentials-heading" class="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
+          Education &amp; Certifications
+        </h2>
+      </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <!-- Education -->
+        <div class="surface-card rounded-lg border border-rule p-6">
+          <h3 class="font-mono text-xs uppercase tracking-[0.1em] text-accent">Education</h3>
+          <ul class="mt-5 space-y-5">
+            <li>
+              <div class="flex items-baseline justify-between gap-3">
+                <p class="font-display text-base font-semibold text-ink">M.Sc. High Performance Computing &amp; Quantum Computing</p>
+                <span class="shrink-0 font-mono text-xs text-live">Thesis: 1.0</span>
+              </div>
+              <p class="mt-1 text-sm text-muted">Technische Hochschule Deggendorf &middot; Germany (03/2023 &ndash; 12/2026)</p>
+              <p class="mt-1 font-mono text-xs text-subtle">Advanced Mathematics, Quantum Mechanics, HPC, Software Engineering</p>
+            </li>
+            <li class="border-t border-rule pt-4">
+              <p class="font-display text-base font-semibold text-ink">B.Tech. in Electrical Engineering</p>
+              <p class="mt-1 text-sm text-muted">Gautam Buddh Technical University &middot; India (08/2008 &ndash; 07/2012)</p>
+              <p class="mt-1 font-mono text-xs text-subtle">Data Structures, C Programming, Microprocessors, Power Systems</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Certifications & Languages -->
+        <div class="surface-card rounded-lg border border-rule p-6">
+          <h3 class="font-mono text-xs uppercase tracking-[0.1em] text-accent">Certifications &amp; Languages</h3>
+          <ul class="mt-5 divide-y divide-rule text-sm">
+            <li class="flex items-baseline justify-between gap-4 pb-3">
+              <span class="font-medium text-ink">IBM Data Science Professional Certificate</span>
+              <span class="shrink-0 font-mono text-xs text-subtle">IBM / Coursera</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-4 py-3">
+              <span class="font-medium text-ink">Google Data Analytics Professional Certificate</span>
+              <span class="shrink-0 font-mono text-xs text-subtle">GCP / SQL</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-4 py-3">
+              <span class="font-medium text-ink">Getting Started with AWS Machine Learning</span>
+              <span class="shrink-0 font-mono text-xs text-subtle">AWS</span>
+            </li>
+            <li class="flex items-baseline justify-between gap-4 pt-3">
+              <span class="font-medium text-ink">Languages</span>
+              <span class="shrink-0 font-mono text-xs text-accent">English C1 &middot; German B1 &middot; Hindi C2</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Technical Stack -->
+      <div class="mt-8 rounded-lg border border-rule bg-surface/60 px-6 py-5">
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-subtle">Core Stack</p>
+        <div class="mt-3 flex flex-wrap gap-2 font-mono text-xs text-muted">
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">Qiskit</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">PennyLane</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">IQM Client</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">IQM QExa20</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">Python</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">SciPy</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">Eviden Qaptiva</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">HQSNoiseApp</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">FastAPI</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">Docker</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">Scikit-Learn</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">SpaCy</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">SQL</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">AWS / GCP</span>
+          <span class="rounded border border-rule bg-canvas px-2.5 py-1 text-ink">Git</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-6 border-t border-rule">
+    <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-6 py-8 text-xs text-subtle sm:flex-row sm:items-center">
+      <p>
+        Kirti Singh &middot; Quantum Computing &amp; HPC Engineer &middot; Munich, Germany
+      </p>
+      <div class="flex items-center gap-5 font-mono">
+        <a
+          href="https://github.com/kirti-singh30"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-ink"
+        >
+          GitHub
+        </a>
+        <a
+          href="https://www.linkedin.com/in/kirti-singh-q/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-ink"
+        >
+          LinkedIn
+        </a>
+        <a
+          href="mailto:kirtisingh.3007@gmail.com"
+          class="transition-colors hover:text-ink"
+        >
+          Email
+        </a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
