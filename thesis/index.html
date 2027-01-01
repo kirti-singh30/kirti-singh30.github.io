@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M.Sc. Thesis Case Study | Kirti Singh — Quantum Autoencoders &amp; IQM QExa20 Validation</title>
+  <meta
+    name="description"
+    content="M.Sc. Thesis (Grade 1.0, LRZ & TH Deggendorf) by Kirti Singh: Quantum Autoencoder — Find a latent space representation of Quantum State Symmetry. 4-to-2 qubit H2 compression, 72-config hyperparameter study, and real NISQ hardware validation on IQM QExa20."
+  />
+  <meta name="author" content="Kirti Singh" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kirti-singh30.github.io/thesis/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Quantum Autoencoder: Latent Space Representation of Quantum State Symmetry — Kirti Singh" />
+  <meta
+    property="og:description"
+    content="M.Sc. Thesis (Grade 1.0, LRZ & TH Deggendorf): 4-to-2 qubit H2 molecular state compression, 6 encoder architectures, 72-config hyperparameter optimization, and 52,224-shot NISQ hardware validation on IQM QExa20."
+  />
+  <meta property="og:url" content="https://kirti-singh30.github.io/thesis/" />
+  <meta property="og:image" content="https://kirti-singh30.github.io/assets/kirti_profile_pic.png" />
+  <meta property="og:site_name" content="Kirti Singh" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="M.Sc. Thesis (Grade 1.0) — Quantum Autoencoders &amp; IQM QExa20" />
+  <meta
+    name="twitter:description"
+    content="4-to-2 qubit H2 ground-state compression (94.7% fidelity, 93.1% symmetry) and NISQ hardware validation on LRZ's IQM QExa20 quantum processor."
+  />
+  <meta name="twitter:image" content="https://kirti-singh30.github.io/assets/kirti_profile_pic.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Structured Data (ScholarlyArticle) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Thesis",
+      "name": "Quantum Autoencoder: Find a latent space representation of Quantum State Symmetry",
+      "author": {
+        "@type": "Person",
+        "name": "Kirti Singh",
+        "url": "https://kirti-singh30.github.io/"
+      },
+      "sourceOrganization": {
+        "@type": "CollegeOrUniversity",
+        "name": "Technische Hochschule Deggendorf"
+      },
+      "inSupportOf": "Master of Science in High Performance Computing & Quantum Computing",
+      "datePublished": "2025-12-06",
+      "description": "Systematic evaluation of quantum variational autoencoders for 4-to-2 qubit H2 molecular ground-state compression with symmetry preservation and NISQ hardware validation on the 20-qubit IQM QExa20 processor at LRZ Munich.",
+      "keywords": [
+        "Quantum Autoencoder",
+        "Variational Quantum Algorithms",
+        "Quantum State Symmetry",
+        "IQM QExa20",
+        "NISQ",
+        "Qiskit",
+        "PennyLane",
+        "H2 Molecular Compression"
+      ]
+    }
+  </script>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#0e1217',
+            surface: '#151b23',
+            surfaceHover: '#1a222d',
+            rule: '#242d3a',
+            ruleStrong: '#344154',
+            ink: '#eef2f7',
+            muted: '#96a3b6',
+            subtle: '#6b788c',
+            accent: '#8cb0f6',
+            accentSolid: '#2c4c9c',
+            accentSolidHover: '#375ec0',
+            live: '#5cc48e',
+            wip: '#d8a657',
+            warn: '#e07a7a'
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0e1217;
+      background-image: radial-gradient(
+        900px 420px at 50% -120px,
+        rgba(140, 176, 246, 0.08),
+        rgba(14, 18, 23, 0) 70%
+      );
+      color: #eef2f7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .surface-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.018) 0%, rgba(255, 255, 255, 0) 100%), #151b23;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    }
+
+    :focus-visible {
+      outline: 2px solid #8cb0f6;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="font-sans text-ink selection:bg-accentSolid selection:text-white">
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-20 border-b border-rule/80 bg-canvas/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+      <a
+        href="../"
+        class="inline-flex items-center gap-2 font-mono text-sm font-medium tracking-tight text-ink transition-colors hover:text-accent"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>kirti.singh</span>
+      </a>
+
+      <nav aria-label="Thesis navigation" class="flex items-center gap-5 text-sm text-muted">
+        <a href="#overview" class="transition-colors hover:text-ink">Overview</a>
+        <a href="#architectures" class="transition-colors hover:text-ink">Architectures</a>
+        <a href="#hyperparams" class="transition-colors hover:text-ink">Optimization</a>
+        <a href="#hardware" class="transition-colors hover:text-ink">IQM QExa20</a>
+        <a href="#takeaways" class="hidden transition-colors hover:text-ink sm:inline">Takeaways</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6">
+    <!-- Hero -->
+    <section id="overview" aria-labelledby="thesis-heading" class="pt-14 pb-14 sm:pt-20 sm:pb-16">
+      <div class="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.12em]">
+        <span class="rounded border border-live/30 bg-live/10 px-2.5 py-1 text-live">M.Sc. Thesis &middot; Grade 1.0</span>
+        <span class="text-muted">TH Deggendorf &times; Leibniz Supercomputing Centre (LRZ)</span>
+      </div>
+
+      <h1
+        id="thesis-heading"
+        class="mt-5 font-display text-3xl font-bold tracking-[-0.03em] text-ink sm:text-4xl md:text-[2.75rem] md:leading-[1.12]"
+      >
+        Quantum Autoencoder: Find a latent space representation of Quantum State Symmetry
+      </h1>
+
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-muted sm:text-lg sm:leading-[1.65]">
+        A systematic study of physics-informed Quantum Variational Autoencoders (QVAEs) for compressing the electronic ground state of molecular hydrogen (H<sub>2</sub>) from <strong class="font-medium text-ink">4 qubits to 2 qubits</strong> (50% quantum memory reduction), evaluated across 6 circuit architectures, 72 hyperparameter configurations, and real NISQ hardware validation on LRZ&rsquo;s 20-qubit <strong class="font-medium text-ink">IQM QExa20</strong> processor.
+      </p>
+
+      <!-- Metadata Bar -->
+      <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-xs text-subtle">
+        <span><strong class="text-muted">Author:</strong> Kirti Singh</span>
+        <span><strong class="text-muted">Supervision:</strong> Prof. Dr. Helena Liebelt (TH Deggendorf) &amp; Burak Mete (LRZ)</span>
+        <span><strong class="text-muted">Program:</strong> M.Sc. HPC &amp; Quantum Computing</span>
+      </div>
+
+      <!-- Headline Metrics Strip -->
+      <dl class="mt-10 grid grid-cols-2 gap-5 border-t border-rule pt-8 sm:grid-cols-4">
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">Qubit Compression</dt>
+          <dd class="mt-1.5 font-display text-xl font-semibold tabular-nums text-ink">4 &rarr; 2 Qubits</dd>
+          <p class="mt-0.5 text-xs text-subtle">50% memory reduction</p>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">Validation Fidelity</dt>
+          <dd class="mt-1.5 font-display text-xl font-semibold tabular-nums text-live">94.7%</dd>
+          <p class="mt-0.5 text-xs text-subtle">Enhanced Symmetry (48p)</p>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">Composite Symmetry</dt>
+          <dd class="mt-1.5 font-display text-xl font-semibold tabular-nums text-accent">93.1%</dd>
+          <p class="mt-0.5 text-xs text-subtle">Score 0.902 optimal config</p>
+        </div>
+        <div>
+          <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-subtle">QPU Validation</dt>
+          <dd class="mt-1.5 font-display text-xl font-semibold tabular-nums text-ink">52,224 Shots</dd>
+          <p class="mt-0.5 text-xs text-subtle">51 runs on IQM QExa20</p>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Problem & Three-Stage Pipeline -->
+    <section aria-labelledby="pipeline-heading" class="border-t border-rule py-14">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-subtle">Research Design</p>
+      <h2 id="pipeline-heading" class="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
+        Three-Stage Experimental Pipeline
+      </h2>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <article class="surface-card rounded-lg border border-rule p-6">
+          <p class="font-mono text-xs text-accent">STAGE 01 &middot; DATA</p>
+          <h3 class="mt-2.5 font-display text-lg font-semibold text-ink">H<sub>2</sub> VQE State Dataset</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-muted">
+            Generated 200 molecular ground states (140 train / 30 validation / 30 test) across bond distances <span class="font-mono text-xs text-ink">0.50&ndash;2.00 &Aring;</span> spanning compression, equilibrium, stretching, and dissociation regimes, covering both singlet and triplet symmetry sectors.
+          </p>
+        </article>
+
+        <article class="surface-card rounded-lg border border-rule p-6">
+          <p class="font-mono text-xs text-accent">STAGE 02 &middot; OPTIMIZATION</p>
+          <h3 class="mt-2.5 font-display text-lg font-semibold text-ink">Trash-Fidelity QVAE Training</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-muted">
+            Designed 6 encoder ansatzes (20&ndash;60 parameters) trained via trash-qubit fidelity <span class="font-mono text-xs text-ink">F(&rho;<sub>trash</sub>, |00&rang;&lang;00|)</span> with inverse-frequency bond weighting. Evaluated using a balanced composite score across fidelity, success rate (&ge;85%), and symmetry preservation.
+          </p>
+        </article>
+
+        <article class="surface-card rounded-lg border border-rule p-6">
+          <p class="font-mono text-xs text-accent">STAGE 03 &middot; HARDWARE</p>
+          <h3 class="mt-2.5 font-display text-lg font-semibold text-ink">IQM QExa20 Validation</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-muted">
+            Executed simulation-trained encoders on LRZ&rsquo;s 20-qubit superconducting <span class="text-ink">IQM QExa20</span> QPU across 17 H<sub>2</sub> geometries &times; 3 architectures (1,024 shots each = 52,224 measurements, 100% execution success) to quantify NISQ noise sensitivity.
+          </p>
+        </article>
+      </div>
+
+      <!-- Composite Evaluation Formula -->
+      <div class="mt-6 rounded-lg border border-rule bg-surface/60 px-6 py-4">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <span class="font-mono text-xs uppercase tracking-[0.1em] text-subtle">Multi-Criteria Quality Metric</span>
+          <code class="font-mono text-xs text-accent sm:text-sm">Q<sub>composite</sub> = &frac13; F&#772;<sub>test</sub> + &frac13; S<sub>rate</sub>(F &ge; 0.85) + &frac13; S<sub>sym</sub></code>
+        </div>
+        <p class="mt-2 text-xs leading-relaxed text-muted">
+          Prevents single-metric gaming by weighting compression accuracy, per-state reliability across molecular geometries, and physical validity (equal combination of latent particle-number conservation and trash fidelity).
+        </p>
+      </div>
+    </section>
+
+    <!-- Architecture Comparison Section -->
+    <section id="architectures" aria-labelledby="arch-heading" class="border-t border-rule py-14">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-subtle">Experiment 2 &middot; Simulation Benchmarks</p>
+      <h2 id="arch-heading" class="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
+        Encoder Circuit Architecture Comparison
+      </h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+        Six encoder designs ranging from 20 to 60 parameters were evaluated on the full 200-state H<sub>2</sub> dataset (L-BFGS-B, MSE cost, 500 max iterations, circuit-specific optimal initialization). Topology and symmetry inductive bias mattered more than raw parameter count.
+      </p>
+
+      <div class="surface-card mt-7 overflow-x-auto rounded-lg border border-rule">
+        <table class="w-full min-w-[640px] text-left text-sm">
+          <thead>
+            <tr class="border-b border-rule font-mono text-[11px] uppercase tracking-[0.08em] text-subtle">
+              <th class="px-5 py-3.5">Architecture</th>
+              <th class="px-4 py-3.5 text-right">Params</th>
+              <th class="px-4 py-3.5 text-right">Val Fidelity</th>
+              <th class="px-4 py-3.5 text-right">Test Fidelity</th>
+              <th class="px-4 py-3.5 text-right">Success (&ge;85%)</th>
+              <th class="px-4 py-3.5 text-right">Symmetry</th>
+              <th class="px-5 py-3.5 text-right">Composite</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-rule font-mono text-xs tabular-nums">
+            <tr class="bg-accentSolid/15">
+              <td class="px-5 py-3.5 font-sans text-sm font-semibold text-ink">
+                Enhanced Symmetry <span class="ml-1.5 rounded bg-live/15 px-1.5 py-0.5 font-mono text-[10px] text-live">Best Balanced</span>
+              </td>
+              <td class="px-4 py-3.5 text-right text-ink">48</td>
+              <td class="px-4 py-3.5 text-right text-live">95.1%</td>
+              <td class="px-4 py-3.5 text-right text-ink">93.4%</td>
+              <td class="px-4 py-3.5 text-right text-ink">93.3%</td>
+              <td class="px-4 py-3.5 text-right text-accent">77.3%</td>
+              <td class="px-5 py-3.5 text-right font-semibold text-live">0.880*</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-sans text-sm font-medium text-ink">Circuit B (Baseline Max Capacity)</td>
+              <td class="px-4 py-3.5 text-right text-muted">60</td>
+              <td class="px-4 py-3.5 text-right text-muted">94.5%</td>
+              <td class="px-4 py-3.5 text-right text-muted">92.8%</td>
+              <td class="px-4 py-3.5 text-right text-muted">93.3%</td>
+              <td class="px-4 py-3.5 text-right text-warn">57.3%</td>
+              <td class="px-5 py-3.5 text-right text-muted">0.812</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-sans text-sm font-medium text-ink">Circuit B Improved</td>
+              <td class="px-4 py-3.5 text-right text-muted">28</td>
+              <td class="px-4 py-3.5 text-right text-muted">85.3%</td>
+              <td class="px-4 py-3.5 text-right text-muted">82.0%</td>
+              <td class="px-4 py-3.5 text-right text-muted">66.7%</td>
+              <td class="px-4 py-3.5 text-right text-live">84.9%</td>
+              <td class="px-5 py-3.5 text-right text-muted">0.778</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-sans text-sm font-medium text-ink">Unit Cell (Minimal Baseline)</td>
+              <td class="px-4 py-3.5 text-right text-muted">20</td>
+              <td class="px-4 py-3.5 text-right text-muted">88.9%</td>
+              <td class="px-4 py-3.5 text-right text-muted">81.6%</td>
+              <td class="px-4 py-3.5 text-right text-muted">66.7%</td>
+              <td class="px-4 py-3.5 text-right text-muted">74.3%</td>
+              <td class="px-5 py-3.5 text-right text-muted">0.742</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-sans text-sm font-medium text-ink">Variational Improved</td>
+              <td class="px-4 py-3.5 text-right text-muted">23</td>
+              <td class="px-4 py-3.5 text-right text-muted">83.5%</td>
+              <td class="px-4 py-3.5 text-right text-muted">80.6%</td>
+              <td class="px-4 py-3.5 text-right text-muted">63.3%</td>
+              <td class="px-4 py-3.5 text-right text-muted">72.2%</td>
+              <td class="px-5 py-3.5 text-right text-muted">0.721</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-3.5 font-sans text-sm font-medium text-ink">Hardware Efficient</td>
+              <td class="px-4 py-3.5 text-right text-muted">21</td>
+              <td class="px-4 py-3.5 text-right text-muted">68.6%</td>
+              <td class="px-4 py-3.5 text-right text-muted">64.4%</td>
+              <td class="px-4 py-3.5 text-right text-warn">0.0%</td>
+              <td class="px-4 py-3.5 text-right text-muted">72.0%</td>
+              <td class="px-5 py-3.5 text-right text-muted">0.455</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-subtle">
+        *With very weak L2 regularization (1e&minus;4), Enhanced Symmetry reached the overall study-best composite score of <span class="text-ink">0.902</span> (87.6% symmetry, 93.1% test fidelity) and <span class="text-ink">94.7% validation fidelity / 93.1% composite symmetry</span> on the held-out 30-state validation benchmark, training 3.2&times; faster than 60-parameter Circuit B (63.1 min vs. 202.5 min).
+      </p>
+    </section>
+
+    <!-- Hyperparameter Optimization Section -->
+    <section id="hyperparams" aria-labelledby="hp-heading" class="border-t border-rule py-14">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-subtle">Experiments 1, 3, 4 &amp; 5 &middot; 72 Configurations</p>
+      <h2 id="hp-heading" class="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
+        Hyperparameter Study Insights
+      </h2>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <!-- Optimizer Comparison -->
+        <article class="surface-card rounded-lg border border-rule p-6">
+          <p class="font-mono text-xs uppercase tracking-[0.1em] text-accent">Optimizer Selection</p>
+          <h3 class="mt-2 font-display text-lg font-semibold text-ink">Gradient-Based L-BFGS-B vs. COBYLA</h3>
+          <p class="mt-2 text-sm text-muted">
+            Gradient information proved decisive in navigating the 48-dimensional parameter space, delivering a 33% composite advantage over gradient-free search.
+          </p>
+
+          <div class="mt-5 space-y-4">
+            <div>
+              <div class="flex justify-between font-mono text-xs">
+                <span class="text-ink">L-BFGS-B (Gradient-Based)</span>
+                <span class="text-live">93.4% Test Fid &middot; 0.880 Comp</span>
+              </div>
+              <div class="mt-1.5 h-2 w-full rounded-full bg-canvas">
+                <div class="h-2 rounded-full bg-live" style="width: 93.4%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between font-mono text-xs">
+                <span class="text-muted">COBYLA (Gradient-Free)</span>
+                <span class="text-wip">74.3% Test Fid &middot; 0.663 Comp</span>
+              </div>
+              <div class="mt-1.5 h-2 w-full rounded-full bg-canvas">
+                <div class="h-2 rounded-full bg-wip" style="width: 74.3%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cost Function Comparison -->
+        <article class="surface-card rounded-lg border border-rule p-6">
+          <p class="font-mono text-xs uppercase tracking-[0.1em] text-accent">Cost Formulation</p>
+          <h3 class="mt-2 font-display text-lg font-semibold text-ink">MSE Outperforms Infidelity &amp; Log Gap</h3>
+          <p class="mt-2 text-sm text-muted">
+            MSE&rsquo;s linear gradient scaling <span class="font-mono text-xs text-ink">&nabla;L &prop; 2(1&minus;F)&nabla;F</span> balanced strong early updates with stability near convergence, preserving 17 pp more symmetry than raw infidelity.
+          </p>
+
+          <div class="mt-5 space-y-3.5 font-mono text-xs">
+            <div class="flex items-center justify-between border-b border-rule pb-2.5">
+              <span class="text-ink">MSE Loss</span>
+              <span class="text-live">93.4% Fid &middot; 77.3% Sym &middot; 0.880</span>
+            </div>
+            <div class="flex items-center justify-between border-b border-rule pb-2.5">
+              <span class="text-muted">Infidelity Loss</span>
+              <span class="text-muted">93.1% Fid &middot; 60.5% Sym &middot; 0.812</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-muted">Log Fidelity Gap</span>
+              <span class="text-muted">81.6% Fid &middot; 72.9% Sym &middot; 0.737</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Initialization -->
+        <article class="surface-card rounded-lg border border-rule p-6">
+          <p class="font-mono text-xs uppercase tracking-[0.1em] text-accent">Initialization Strategy (24 Configs)</p>
+          <h3 class="mt-2 font-display text-lg font-semibold text-ink">No Universal Strategy &mdash; Topology Dictates Init</h3>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+            <li>&bull; <strong class="font-medium text-ink">Identity perturbation (&sigma;=0.01)</strong> achieved <span class="font-mono text-xs text-live">92.2%</span> symmetry on Circuit B Improved, preserving physical inductive biases.</li>
+            <li>&bull; <strong class="font-medium text-ink">Small random</strong> prevented a 6.6% fidelity collapse on Hardware Efficient.</li>
+            <li>&bull; <strong class="font-medium text-ink">Layer-aware scaling</strong> proved optimal for Enhanced Symmetry&rsquo;s hierarchical topology.</li>
+          </ul>
+        </article>
+
+        <!-- Regularization & Spin Parity -->
+        <article class="surface-card rounded-lg border border-rule p-6">
+          <p class="font-mono text-xs uppercase tracking-[0.1em] text-accent">Regularization &amp; Spin Sectors</p>
+          <h3 class="mt-2 font-display text-lg font-semibold text-ink">Minimal L2 Penalty + Singlet/Triplet Parity</h3>
+          <ul class="mt-3 space-y-2 text-sm leading-relaxed text-muted">
+            <li>&bull; Very weak L2 weight decay (<span class="font-mono text-xs text-ink">1e&minus;4</span>) lifted symmetry preservation by <span class="font-mono text-xs text-live">+10.3 pp</span> (77.3% &rarr; 87.6%) for the top composite score (<span class="font-mono text-xs text-ink">0.902</span>).</li>
+            <li>&bull; Singlet (<span class="font-mono text-xs text-ink">79.7%</span>) and triplet (<span class="font-mono text-xs text-ink">79.4%</span>) sectors differed by only 0.3 pp, showing spin-agnostic generalization.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Hardware Validation Section -->
+    <section id="hardware" aria-labelledby="hw-heading" class="border-t border-rule py-14">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.12em] text-subtle">Section 5.7 &middot; Real Quantum Processor</p>
+          <h2 id="hw-heading" class="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
+            NISQ Hardware Validation on IQM QExa20 (LRZ)
+          </h2>
+        </div>
+        <span class="rounded border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
+          17 H<sub>2</sub> States &times; 3 Circuits &times; 1,024 Shots
+        </span>
+      </div>
+
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-muted">
+        Executing simulation-trained encoders on LRZ&rsquo;s 20-qubit superconducting <strong class="font-medium text-ink">IQM QExa20</strong> processor uncovered a striking <strong class="font-medium text-ink">simulation-to-hardware performance inversion</strong>: the highest-fidelity simulation circuit suffered the steepest hardware collapse, while shallow hardware-efficient design delivered nearly 2&times; better noise resilience and the lowest variance.
+      </p>
+
+      <!-- Visual Comparison Bars: Simulation vs IQM QExa20 -->
+      <div class="surface-card mt-7 rounded-lg border border-rule p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-4">
+          <h3 class="font-display text-base font-semibold text-ink">Simulation Baseline vs. IQM QExa20 Hardware Fidelity</h3>
+          <div class="flex items-center gap-4 font-mono text-[11px]">
+            <span class="inline-flex items-center gap-1.5 text-muted">
+              <span class="inline-block h-2.5 w-2.5 rounded-sm bg-accent/70"></span> Simulation
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-muted">
+              <span class="inline-block h-2.5 w-2.5 rounded-sm bg-live"></span> IQM QExa20 Hardware
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-5 space-y-6">
+          <!-- Enhanced Symmetry -->
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+              <span class="font-medium text-ink">Enhanced Symmetry <span class="font-mono text-xs text-subtle">(48 params)</span></span>
+              <span class="font-mono text-xs text-warn">&minus;56.0 pp noise impact &middot; &plusmn;12.4% std</span>
+            </div>
+            <div class="mt-2 space-y-1.5">
+              <div class="flex items-center gap-3">
+                <div class="h-2.5 flex-1 rounded-full bg-canvas">
+                  <div class="h-2.5 rounded-full bg-accent/70" style="width: 95.5%"></div>
+                </div>
+                <span class="w-12 text-right font-mono text-xs text-muted">95.5%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="h-2.5 flex-1 rounded-full bg-canvas">
+                  <div class="h-2.5 rounded-full bg-live" style="width: 39.5%"></div>
+                </div>
+                <span class="w-12 text-right font-mono text-xs text-ink">39.5%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unit Cell -->
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+              <span class="font-medium text-ink">Unit Cell <span class="font-mono text-xs text-subtle">(20 params &middot; 65.9% peak single-state)</span></span>
+              <span class="font-mono text-xs text-wip">&minus;47.6 pp noise impact &middot; &plusmn;15.5% std</span>
+            </div>
+            <div class="mt-2 space-y-1.5">
+              <div class="flex items-center gap-3">
+                <div class="h-2.5 flex-1 rounded-full bg-canvas">
+                  <div class="h-2.5 rounded-full bg-accent/70" style="width: 89.9%"></div>
+                </div>
+                <span class="w-12 text-right font-mono text-xs text-muted">89.9%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="h-2.5 flex-1 rounded-full bg-canvas">
+                  <div class="h-2.5 rounded-full bg-live" style="width: 42.2%"></div>
+                </div>
+                <span class="w-12 text-right font-mono text-xs text-ink">42.2%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hardware Efficient -->
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2 text-sm">
+              <span class="font-medium text-ink">
+                Hardware Efficient <span class="font-mono text-xs text-subtle">(21 params)</span>
+                <span class="ml-1.5 rounded bg-live/15 px-1.5 py-0.5 font-mono text-[10px] text-live">Most Noise-Resilient</span>
+              </span>
+              <span class="font-mono text-xs text-live">&minus;29.8 pp noise impact &middot; &plusmn;6.5% std</span>
+            </div>
+            <div class="mt-2 space-y-1.5">
+              <div class="flex items-center gap-3">
+                <div class="h-2.5 flex-1 rounded-full bg-canvas">
+                  <div class="h-2.5 rounded-full bg-accent/70" style="width: 70.8%"></div>
+                </div>
+                <span class="w-12 text-right font-mono text-xs text-muted">70.8%</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="h-2.5 flex-1 rounded-full bg-canvas">
+                  <div class="h-2.5 rounded-full bg-live" style="width: 41.0%"></div>
+                </div>
+                <span class="w-12 text-right font-mono text-xs text-ink">41.0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Takeaways & Future Directions -->
+    <section id="takeaways" aria-labelledby="takeaways-heading" class="border-t border-rule py-14">
+      <p class="font-mono text-xs uppercase tracking-[0.12em] text-subtle">Synthesis</p>
+      <h2 id="takeaways-heading" class="mt-2 font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl">
+        Key Engineering Takeaways &amp; Next Directions
+      </h2>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <div class="surface-card rounded-lg border border-rule p-6">
+          <h3 class="font-mono text-xs uppercase tracking-[0.1em] text-accent">Dual-Regime Design Principle</h3>
+          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
+            <li>&bull; <strong class="font-medium text-ink">Simulation &amp; Algorithm R&amp;D:</strong> Physics-informed moderate-capacity circuits (<span class="text-ink">Enhanced Symmetry</span>, 48 params) match 60-parameter baselines with 20% fewer parameters and 3.2&times; faster convergence.</li>
+            <li>&bull; <strong class="font-medium text-ink">Near-Term NISQ Execution:</strong> Circuit depth and 2&ndash;3&times; transpilation overhead dominate error budgets. Shallow <span class="text-ink">Hardware Efficient</span> circuits achieve ~2&times; better noise resilience and 48% lower variance (&plusmn;6.5%).</li>
+            <li>&bull; <strong class="font-medium text-ink">Symmetry Conservation:</strong> Composite symmetry reaches 93.1%, while strict particle-number conservation (23.3% Enhanced Symmetry; 73.3% Unit Cell) motivates explicit particle-conserving gate primitives.</li>
+          </ul>
+        </div>
+
+        <div class="surface-card rounded-lg border border-rule p-6">
+          <h3 class="font-mono text-xs uppercase tracking-[0.1em] text-accent">Path to Practical Deployment</h3>
+          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-muted">
+            <li>&bull; <strong class="font-medium text-ink">Error Mitigation:</strong> Combining dynamical decoupling, zero-noise extrapolation (ZNE), and native-gate hardware-aware compilation to close the 40&ndash;45 pp gap toward the 85% practical threshold.</li>
+            <li>&bull; <strong class="font-medium text-ink">Downstream Dynamics:</strong> Using 2-qubit compressed states for reduced-depth Hamiltonian time evolution and molecular dissociation dynamics.</li>
+            <li>&bull; <strong class="font-medium text-ink">Scaling Up:</strong> Extending symmetry-aware QVAEs to larger active spaces such as LiH (12 qubits) and BeH<sub>2</sub> (14&ndash;16 qubits).</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Code Availability Note -->
+      <div class="mt-8 rounded-lg border border-rule bg-surface/60 px-6 py-5">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-[0.1em] text-accent">Implementation &amp; Technical Walkthrough</p>
+            <p class="mt-1.5 text-sm text-muted">
+              The full thesis codebase (Qiskit, PennyLane, SciPy, IQM Client) is kept private; architecture details, QASM circuits, and experimental notebooks are available for live walkthroughs during technical interviews.
+            </p>
+          </div>
+          <a
+            href="mailto:kirtisingh.3007@gmail.com?subject=Quantum%20Autoencoder%20Thesis%20Discussion"
+            class="shrink-0 rounded-md bg-accentSolid px-4 py-2.5 text-center text-sm font-medium text-white transition-colors hover:bg-accentSolidHover"
+          >
+            Request Walkthrough
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-6 border-t border-rule">
+    <div class="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-6 py-8 text-xs text-subtle sm:flex-row sm:items-center">
+      <p>Kirti Singh &middot; M.Sc. Thesis Case Study &middot; Munich, Germany</p>
+      <div class="flex items-center gap-5 font-mono">
+        <a href="../" class="transition-colors hover:text-ink">&larr; Portfolio Home</a>
+        <a href="https://github.com/kirti-singh30" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">GitHub</a>
+        <a href="https://www.linkedin.com/in/kirti-singh-q/" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-ink">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
